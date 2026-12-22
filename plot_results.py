@@ -3,14 +3,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# 1. Thiet lap duong dan
+# Thiết lập đường dẫn file CSV và thư mục biểu đồ
 BASE_DIR = Path(__file__).resolve().parent
 CSV_FILE = BASE_DIR / "results.csv"
 CHART_DIR = BASE_DIR / "charts"
 
 CHART_DIR.mkdir(exist_ok=True)
 
-# 2. Doc du lieu
+# Đọc dữ liệu từ results.csv
 df = pd.read_csv(CSV_FILE)
 
 algorithms = [
@@ -29,7 +29,7 @@ colors = {
 
 markers = ["o", "s", "^", "D"]
 
-# 3. Tinh gia tri trung binh
+# Tính giá trị trung bình theo n và thuật toán
 summary = df.groupby(
     ["n", "algorithm"]
 ).mean(numeric_only=True).reset_index()
@@ -39,7 +39,7 @@ summary.to_csv(
     index=False
 )
 
-# 4. Ham ve bieu do
+# Hàm vẽ biểu đồ đường cho một chỉ số
 def plot_metric(column, title, ylabel,
                 filename, selected=None):
 
@@ -78,7 +78,7 @@ def plot_metric(column, title, ylabel,
     print("Da tao:", filename)
 
 
-# 5. Bieu do thoi gian
+# Biểu đồ thời gian chạy
 plot_metric(
     "time_us",
     "So sánh thời gian chạy",
@@ -86,7 +86,7 @@ plot_metric(
     "01_execution_time.png"
 )
 
-# 6. Bieu do phep so sanh
+# Biểu đồ số phép so sánh
 plot_metric(
     "comparisons",
     "So sánh số phép so sánh",
@@ -94,7 +94,7 @@ plot_metric(
     "02_comparisons.png"
 )
 
-# 7. Bieu do phep gan
+# Biểu đồ số phép gán
 plot_metric(
     "assignments",
     "So sánh số phép gán",
@@ -102,7 +102,7 @@ plot_metric(
     "03_assignments.png"
 )
 
-# 8. Bieu do tong phep toan
+# Biểu đồ tổng số phép toán
 plot_metric(
     "total_operations",
     "So sánh tổng số phép toán",
@@ -110,7 +110,7 @@ plot_metric(
     "04_total_operations.png"
 )
 
-# 9. Bieu do de quy
+# Biểu đồ số lần gọi đệ quy
 plot_metric(
     "recursive_calls",
     "So sánh số lần gọi đệ quy",
@@ -119,7 +119,7 @@ plot_metric(
     ["Brute Force", "Branch and Bound"]
 )
 
-# 10. Du lieu Greedy
+# Lọc dữ liệu Greedy để vẽ biểu đồ sai số
 greedy = df[df["algorithm"] == "Greedy"]
 
 # Ham ve bieu do cot
@@ -147,7 +147,7 @@ def plot_error(labels, values, title, filename):
     print("Da tao:", filename)
 
 
-# 11. Sai so theo so vat pham
+# Biểu đồ sai số Greedy theo số lượng vật phẩm
 error_by_n = greedy.groupby("n")["error_percent"].mean()
 
 plot_error(
@@ -157,7 +157,7 @@ plot_error(
     "06_greedy_error.png"
 )
 
-# 12. Sai so theo loai du lieu
+# Biểu đồ sai số Greedy theo loại dữ liệu
 error_by_type = greedy.groupby(
     "type"
 )["error_percent"].mean().reindex([0, 1, 2])
@@ -171,7 +171,7 @@ plot_error(
     "07_error_by_type.png"
 )
 
-# 13. Thong ke ket qua
+# Thống kê và in ra kết quả thực nghiệm
 print("\n=== THONG KE THUC NGHIEM ===")
 
 print("Tong so ban ghi:", len(df))

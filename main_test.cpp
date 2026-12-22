@@ -9,7 +9,7 @@
 
 using namespace std;
 
-// 1. Cấu trúc dữ liệu
+// Cấu trúc dữ liệu: Item và Result
 struct Item {
     int id;
     int weight;
@@ -24,7 +24,7 @@ struct Result {
     long long recursive_calls;
 };
 
-// 2. Thuật toán Vét cạn (Brute Force)
+// Thuật toán vét cạn: duyệt nhị phân đệ quy 2^n
 void bruteForceHelper(int index, int current_weight, int current_value,
                       const vector<Item>& items, int W,
                       vector<int>& current_selected,
@@ -64,7 +64,7 @@ Result solveBruteForce(const vector<Item>& items, int W) {
     return res;
 }
 
-// 3. Thuật toán Quy hoạch động (Dynamic Programming)
+// Thuật toán quy hoạch động: bảng dp[i][w]
 Result solveDynamicProgramming(const vector<Item>& items, int W) {
     int n = items.size();
     Result res = {0, {}, 0, 0, 0};
@@ -112,7 +112,7 @@ Result solveDynamicProgramming(const vector<Item>& items, int W) {
 }
 
 
-// 4. Thuật toán Tham lam (Greedy)
+// Thuật toán tham lam: sắp xếp theo tỷ lệ value/weight
 Result solveGreedy(const vector<Item>& items, int W) {
     Result res = {0, {}, 0, 0, 0};
 
@@ -146,7 +146,7 @@ Result solveGreedy(const vector<Item>& items, int W) {
 }
 
 
-// 5.1. Hàm tính cận trên(Branch and Bound)
+// Hàm tính cận trên cho Branch and Bound
 long long calculateBound(int index,int current_weight,int current_value,const vector<Item>& items,int W, Result& res) {
     long long bound = current_value;
     int remaining = W - current_weight;
@@ -174,7 +174,7 @@ long long calculateBound(int index,int current_weight,int current_value,const ve
 }
 
 
-// 5.2. Hàm đệ quy phân nhánh
+// Hàm đệ quy phân nhánh và cắt nhánh
 void branchAndBoundHelper(int index,int current_weight,int current_value,const vector<Item>& items,int W,vector<int>& current_selected,Result& res) {
     res.recursive_calls++;
 
@@ -239,7 +239,7 @@ void branchAndBoundHelper(int index,int current_weight,int current_value,const v
 }
 
 
-// 5.3. Hàm giải Branch and Bound
+// Hàm giải Branch and Bound chính
 Result solveBranchAndBound(const vector<Item>& items,int W) {
     Result res = {0, {}, 0, 0, 0};
 
@@ -270,7 +270,7 @@ Result solveBranchAndBound(const vector<Item>& items,int W) {
 }
 
 
-// 6. Bộ sinh dữ liệu kiểm thử
+// Sinh dữ liệu kiểm thử ngẫu nhiên theo loại và seed
 vector<Item> generateItems(int n, int type, unsigned seed) {
     mt19937 rng(seed);
 
@@ -300,7 +300,7 @@ vector<Item> generateItems(int n, int type, unsigned seed) {
 }
 
 
-// 7. Sinh sức chứa của túi
+// Tính sức chứa W từ tổng trọng lượng các món
 int generateCapacity(const vector<Item>& items) {
     int total_weight = 0;
 
@@ -312,7 +312,7 @@ int generateCapacity(const vector<Item>& items) {
 }
 
 
-// 8. Kiểm tra tính hợp lệ của nghiệm
+// Kiểm tra tính hợp lệ của nghiệm (trọng lượng, giá trị)
 bool validResult(
     const vector<Item>& items,
     int W,
@@ -352,7 +352,7 @@ bool validResult(
 }
 
 
-// 9. Kiểm thử một bộ dữ liệu
+// Chạy 4 thuật toán và so sánh kết quả trên một bộ dữ liệu
 bool checkCase(const vector<Item>& items, int W) {
     Result bf = solveBruteForce(items, W);
     Result dp = solveDynamicProgramming(items, W);
@@ -369,7 +369,7 @@ bool checkCase(const vector<Item>& items, int W) {
 }
 
 
-// 10. Kiểm thử tự động
+// Kiểm thử tự động: bộ mẫu cố định + 200 bộ ngẫu nhiên
 bool runTests() {
     int passed = 0;
     int total = 0;
@@ -457,7 +457,7 @@ bool runTests() {
 }
 
 
-// 11. Đo thời gian chạy thuật toán
+// Đo thời gian trung bình chạy thuật toán (lặp 3 lần)
 typedef Result (*Solver)(
     const vector<Item>&,
     int
@@ -491,7 +491,7 @@ double measureTime(
 }
 
 
-// 12. Hàm hiển thị kết quả
+// In ra kết quả một thuật toán (giá trị, chỉ số, thời gian)
 void printResult(
     const string& algorithm,
     const Result& res,
@@ -527,7 +527,7 @@ void printResult(
 }
 
 
-// 13. Thực nghiệm và xuất file CSV
+// Chạy thực nghiệm chính và xuất results.csv
 bool runBenchmark() {
     ofstream file("results.csv");
 
@@ -642,7 +642,7 @@ bool runBenchmark() {
 }
 
 
-// 14. Hàm main
+// Hàm chính: ví dụ, kiểm thử, thực nghiệm
 int main() {
     int W = 7;
 
